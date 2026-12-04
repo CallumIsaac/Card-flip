@@ -11,10 +11,18 @@
 </head>
 <body>
   <canvas id="riveCanvas"></canvas>
+  
+  <!-- Load Rive library -->
   <script src="https://unpkg.com/@rive-app/canvas@2"></script>
+  
   <script>
+    // Suppress deprecation warnings (fixes the warning)
+    if (typeof Rive !== 'undefined') {
+      Rive.suppressDeprecationWarnings = ["state-machines-param"];
+    }
+
     const r = new rive.Rive({
-      src: "card_animation_final1.riv",
+      src: "https://raw.githubusercontent.com/CallumIsaac/Card-flip/main/card_animation_final1.riv", 
       canvas: document.getElementById("riveCanvas"),
       artboard: "Artboard 1",
       stateMachine: "State Machine 2",
@@ -24,8 +32,15 @@
         fit: rive.Fit.Contain,
         alignment: rive.Alignment.Center,
       }),
-      onLoad: () => r.resizeDrawingSurfaceToCanvas(),
+      onLoad: () => {
+        console.log('Rive loaded successfully');
+        r.resizeDrawingSurfaceToCanvas();
+      },
+      onError: (error) => {
+        console.error('Rive error:', error);
+      }
     });
+
     window.addEventListener("resize", () => r.resizeDrawingSurfaceToCanvas());
   </script>
 </body>
